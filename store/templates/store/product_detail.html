@@ -1,0 +1,14 @@
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }} | Pet Shop{% endblock %}
+
+{% block content %}
+<article>
+    <p><a href="{% url 'store:product_list' %}">← All products</a></p>
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.category.name }}</p>
+    <p>${{ product.price }}</p>
+    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+    <p>In stock: {{ product.stock }}</p>
+</article>
+{% endblock %}
